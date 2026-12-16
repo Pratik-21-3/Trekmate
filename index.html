@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrekMate – Find your local trekking guide in Nepal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <a href="#" class="logo" data-act="home">Trek<span>Mate</span></a>
+    <nav>
+      <div id="navGuest" class="nav-group">
+        <button class="btn ghost small" data-act="login">Log in</button>
+        <button class="btn small" data-act="register">Register</button>
+      </div>
+      <div id="navUser" class="nav-group" hidden>
+        <span class="who" id="navWho"></span>
+        <button class="btn ghost small" data-act="logout">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME (logged out) ================= -->
+    <section id="homeView" class="view">
+      <div class="hero">
+        <h1>Find a local guide for your trek in Nepal</h1>
+        <p>Browse verified guides, compare their experience, languages and prices, then send a booking request – all in one place.</p>
+        <div class="row">
+          <button class="btn green" data-act="register">Create an account</button>
+          <button class="btn ghost" data-act="login">Log in</button>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature"><h3>Discover guides</h3><p>Search by location or route and filter by experience, language and price.</p></div>
+        <div class="feature"><h3>Book with clarity</h3><p>Send a request, wait for the guide to accept, then confirm it yourself.</p></div>
+        <div class="feature"><h3>Stay informed</h3><p>Get notifications on every update and track upcoming and completed journeys.</p></div>
+      </div>
+      <p class="meta demo-hint">Demo guides to try: pasang@demo.com, maya@demo.com – password demo1234.</p>
+    </section>
+
+    <!-- ================= TREKKER DASHBOARD ================= -->
+    <section id="trekkerView" class="view" hidden>
+      <div class="dash-head">
+        <h2>Namaste, <span id="tName"></span></h2>
+        <p>Find a guide and plan your next trek.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" data-act="tab" data-id="guides">Find guides</button>
+        <button class="tab" data-act="tab" data-id="favs">Favourites</button>
+        <button class="tab" data-act="tab" data-id="activity">My Activity<span class="badge-count" id="bT-activity" hidden></span></button>
+        <button class="tab" data-act="tab" data-id="notifs">Notifications<span class="badge-count" id="bT-notifs" hidden></span></button>
+        <button class="tab" data-act="tab" data-id="profile">My profile</button>
+      </div>
+
+      <!-- Find guides: browse, search, filter (TS03, TS04) -->
+      <div class="tab-panel" id="t-guides">
+        <div class="filters">
+          <select id="f-route" aria-label="Trek route"><option value="">Any trek route</option></select>
+          <select id="f-lang" aria-label="Language"><option value="">Any language</option></select>
+          <select id="f-spec" aria-label="Speciality"><option value="">Any speciality</option></select>
+          <input id="f-price" type="number" min="0" placeholder="Max price/day ($)" aria-label="Maximum price">
+          <input id="f-exp" type="number" min="0" placeholder="Min years" aria-label="Minimum experience">
+        </div>
+        <div id="results"></div>
+      </div>
+
+      <!-- Favourites (TS06) -->
+      <div class="tab-panel" id="t-favs" hidden><div id="favList"></div></div>
+
+      <!-- My Activity (TS09, TS10) -->
+      <div class="tab-panel" id="t-activity" hidden><div id="tActivityList"></div></div>
+
+      <!-- Notifications (TS08) -->
+      <div class="tab-panel" id="t-notifs" hidden><div id="tNotifList"></div></div>
+
+      <!-- Personal profile (TS02) -->
+      <div class="tab-panel" id="t-profile" hidden>
+        <div class="panel">
+          <h3>Personal profile</h3>
+          <form id="trekkerForm" class="profile-form">
+            <label>Full name<input name="name" required></label>
+            <label>Email<input type="email" name="email" required></label>
+            <div class="two">
+              <label>Phone<input name="phone"></label>
+              <label>Country<input name="country"></label>
+            </div>
+            <label>New password (leave blank to keep current)<input type="password" name="password" minlength="6"></label>
+            <div class="error"></div>
+            <button class="btn green">Save changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GUIDE DASHBOARD ================= -->
+    <section id="guideView" class="view" hidden>
+      <div class="dash-head">
+        <h2>Namaste, <span id="gName"></span></h2>
+        <p>Manage your profile and respond to booking requests.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" data-act="tab" data-id="requests">Booking requests<span class="badge-count" id="bG-requests" hidden></span></button>
+        <button class="tab" data-act="tab" data-id="activity">My Activity</button>
+        <button class="tab" data-act="tab" data-id="notifs">Notifications<span class="badge-count" id="bG-notifs" hidden></span></button>
+        <button class="tab" data-act="tab" data-id="profile">My profile</button>
+      </div>
+
+      <!-- Booking requests (GS08, GS09) -->
+      <div class="tab-panel" id="g-requests"><div id="requestList"></div></div>
+
+      <!-- My Activity (GS11) -->
+      <div class="tab-panel" id="g-activity" hidden><div id="gActivityList"></div></div>
+
+      <!-- Notifications (GS10) -->
+      <div class="tab-panel" id="g-notifs" hidden><div id="gNotifList"></div></div>
+
+      <!-- Professional profile (GS02 – GS07) -->
+      <div class="tab-panel" id="g-profile" hidden>
+        <div class="panel">
+          <h3>Professional profile</h3>
+          <div class="note" id="licNote"></div>
+          <form id="guideForm" class="profile-form">
+            <div class="two">
+              <label>Full name<input name="name" required></label>
+              <label>Photo link (optional)<input name="photo" placeholder="https://…"></label>
+            </div>
+            <div class="two">
+              <label>Location<input name="location" required></label>
+              <label>Contact phone<input name="phone" required></label>
+            </div>
+            <label>Email<input type="email" name="email" required></label>
+            <label>About you<textarea name="bio" rows="3"></textarea></label>
+            <div class="two">
+              <label>Guiding licence number<input name="licence" required></label>
+              <label>Years of experience<input type="number" min="0" name="experience" required></label>
+            </div>
+            <label>Routes previously guided (comma separated)<input name="routes" placeholder="Annapurna Circuit, Poon Hill"></label>
+            <label>Languages (comma separated)<input name="languages" placeholder="English, Nepali" required></label>
+            <label>Specialities (comma separated)<input name="specialities" placeholder="High altitude, Photography"></label>
+            <label>Price per day (USD)<input type="number" min="0" name="price" required></label>
+            <div class="two">
+              <label>Available from<input type="date" name="availFrom"></label>
+              <label>Available until<input type="date" name="availTo"></label>
+            </div>
+            <div class="error"></div>
+            <button class="btn green">Save profile</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= LOGIN / REGISTER DIALOG (TS01, GS01) ================= -->
+  <dialog id="authModal">
+    <h2 id="authTitle">Welcome back</h2>
+    <form id="authForm">
+      <div id="regOnly" hidden>
+        <div class="roles">
+          <label><input type="radio" name="role" value="trekker" checked> I’m a trekker</label>
+          <label><input type="radio" name="role" value="guide"> I’m a guide</label>
+        </div>
+        <label>Full name<input name="name" id="authName"></label>
+      </div>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" minlength="6" required></label>
+      <div class="error" id="authErr"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-act="close">Cancel</button>
+        <button class="btn green" id="authSubmit">Log in</button>
+      </div>
+      <p class="meta">
+        <span id="toRegister">New to TrekMate? <a href="#" data-act="register">Create an account</a></span>
+        <span id="toLogin" hidden>Already registered? <a href="#" data-act="login">Log in</a></span>
+      </p>
+    </form>
+  </dialog>
+
+  <!-- ================= GUIDE DETAILS DIALOG (TS05) ================= -->
+  <dialog id="viewModal"><div id="viewBody"></div></dialog>
+
+  <!-- ================= BOOKING REQUEST DIALOG (TS07) ================= -->
+  <dialog id="bookModal">
+    <h2 id="bookTitle">Request a guide</h2>
+    <form id="bookForm">
+      <label>Destination or route
+        <input name="route" required list="routeOptions" placeholder="e.g. Annapurna Circuit">
+        <datalist id="routeOptions"></datalist>
+      </label>
+      <div class="two">
+        <label>Start date<input type="date" name="start" required></label>
+        <label>Duration (days)<input type="number" name="days" min="1" value="7" required></label>
+      </div>
+      <label>Number of trekkers<input type="number" name="people" min="1" value="1" required></label>
+      <label>Additional requirements<textarea name="notes" rows="3" placeholder="Dietary needs, fitness level, gear…"></textarea></label>
+      <div class="error" id="bookErr"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-act="close">Cancel</button>
+        <button class="btn green">Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">TrekMate – connecting trekkers with local guides in Nepal</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
